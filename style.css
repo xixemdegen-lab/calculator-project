@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html {
+    font-family: 'Space Mono', monospace;
+    font-size: 62.5%;
+    color: #cfcfcf;
+}
+body {
+    background-color: #0b0e16;
+}
+
+#calculator-container {
+    border: 2px solid #21212a;
+    width: 350px;
+    min-height: 550px;
+    border-radius: 20px;
+    margin: 100px auto;
+    background: #11141e;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calculator-make {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.make-title {
+    font-size: 1.2rem;
+}
+.bulb {
+    width: 8px;
+    height: 8px;
+    background: #55f71525;
+    border-radius: 50%;
+}
+.calculator-display {
+    width: 100%;
+    height: 120px;
+    background-color: #a7b669;
+    border-radius: 16px;
+    box-shadow: inset 0px 0px 10px #21212a;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px;
+}
+.calculator-output {
+    font-size: 4rem;
+    color: #11141e;
+    font-weight: 600;
+}
+
+.button-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    grid-template-rows: repeat(5, 56px);
+    grid-template-areas:
+        'clear backspace divide multiply'
+        'seven eight nine subtract '
+        'four five six add'
+        'one two three equal'
+        'zero zero dot equal';
+
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.button-container button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-family: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.clear {
+    grid-area: clear;
+    background: #e84d43;
+    color: #f3f2f2;
+}
+.backspace {
+    grid-area: backspace;
+    background: #e84d43;
+}
+
+.divide {
+    grid-area: divide;
+    background: #f0a04c;
+}
+.multiply {
+    grid-area: multiply;
+    background: #ff9866;
+}
+.seven {
+    grid-area: seven;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.eight {
+    grid-area: eight;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.nine {
+    grid-area: nine;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.subtract {
+    grid-area: subtract;
+    background: #f4ad71;
+}
+.four {
+    grid-area: four;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.five {
+    grid-area: five;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.six {
+    grid-area: six;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.add {
+    grid-area: add;
+    background: #f4ad71;
+}
+.one {
+    grid-area: one;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.two {
+    grid-area: two;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.three {
+    grid-area: three;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+.equal {
+    grid-area: equal;
+    background: #288384;
+}
+.zero {
+    grid-area: zero;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+
+.dot {
+    grid-area: dot;
+    background:
+        radial-gradient(circle at 20% 30%, #fbeff0 0%, transparent 50%), radial-gradient(circle at 50% 20%, #f3f0fa 0%, transparent 50%),
+        radial-gradient(circle at 75% 65%, #eff8f4 0%, transparent 50%), radial-gradient(circle at 90% 30%, #fcfaf3 0%, transparent 50%), #faf9f6;
+}
+
+.lucide-white {
+    stroke-width: 2.5px;
+    stroke: #f3f2f2;
+    width: 22px;
+    height: 22px;
+}
+.lucide-black {
+    stroke-width: 2.5px;
+    width: 20px;
+    height: 20px;
+}
+
+.trade-mark {
+    font-size: 1.2rem;
+    margin-bottom: -15px;
+    text-align: right;
+}

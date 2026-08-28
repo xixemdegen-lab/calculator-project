@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Calculator</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div id="calculator-container">
+            <div class="calculator-make">
+                <p class="make-title">CALC - BS1</p>
+                <div class="bulb"></div>
+            </div>
+
+            <div class="calculator-display">
+                <p class="calculator-output">0</p>
+            </div>
+
+            <div class="button-container">
+                <button class="clear" id="clear">C</button>
+                <button class="backspace" id="backspace">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-delete-icon lucide-delete lucide-white"
+                    >
+                        <path
+                            d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"
+                        />
+                        <path d="m12 9 6 6" />
+                        <path d="m18 9-6 6" />
+                    </svg>
+                </button>
+
+                <button class="divide" id="divide">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-divide-icon lucide-divide lucide-black"
+                    >
+                        <circle cx="12" cy="6" r="1" />
+                        <line x1="5" x2="19" y1="12" y2="12" />
+                        <circle cx="12" cy="18" r="1" />
+                    </svg>
+                </button>
+
+                <button class="multiply" id="multiply">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-x-icon lucide-x lucide-black"
+                    >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+
+                <button class="seven" id="seven">7</button>
+                <button class="eight" id="eight">8</button>
+                <button class="nine" id="nine">9</button>
+                <button class="subtract" id="subtract">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-minus-icon lucide-minus lucide-black"
+                    >
+                        <path d="M5 12h14" />
+                    </svg>
+                </button>
+                <button class="four" id="four">4</button>
+                <button class="five" id="five">5</button>
+                <button class="six" id="six">6</button>
+                <button class="add" id="add">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-plus-icon lucide-plus lucide-black"
+                    >
+                        <path d="M5 12h14" />
+                        <path d="M12 5v14" />
+                    </svg>
+                </button>
+                <button class="one" id="one">1</button>
+                <button class="two" id="two">2</button>
+                <button class="three" id="three">3</button>
+                <button class="equal" id="equal">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-equal-icon lucide-equal lucide-white"
+                    >
+                        <line x1="5" x2="19" y1="9" y2="9" />
+                        <line x1="5" x2="19" y1="15" y2="15" />
+                    </svg>
+                </button>
+                <button class="zero" id="zero">0</button>
+                <button class="dot" id="dot">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-dot-icon lucide-dot"
+                    >
+                        <circle cx="12" cy="12" r="1" />
+                    </svg>
+                </button>
+            </div>
+            <p class="trade-mark">BySorek Calculator Project.</p>
+        </div>
+        <script src="app.js"></script>
+    </body>
+</html>
