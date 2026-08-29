@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap'); */
 
 * {
     padding: 0;
@@ -88,7 +88,7 @@ body {
     justify-content: center;
 }
 
-.button-container button {
+button {
     padding: 10px;
     border-radius: 10px;
     border: none;
@@ -99,6 +99,9 @@ body {
     font-size: 2rem;
     font-weight: 600;
     cursor: pointer;
+}
+button svg {
+    pointer-events: none;
 }
 .clear {
     grid-area: clear;
