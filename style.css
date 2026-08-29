@@ -53,10 +53,22 @@ body {
     align-items: flex-end;
     padding: 20px;
 }
-.calculator-output {
+.input-el {
+    width: 100%;
     font-size: 4rem;
     color: #11141e;
     font-weight: 600;
+    background: none;
+    border: none;
+    text-align: right;
+    cursor: inherit;
+}
+.input-el::placeholder {
+    color: #11141e;
+    font-family: 'Space Mono', monospace;
+}
+.input-el:focus {
+    outline: none;
 }
 
 .button-container {
