@@ -55,6 +55,7 @@ body {
 }
 .input-el {
     width: 100%;
+    font-family: 'Space Mono', monospace;
     font-size: 4rem;
     color: #11141e;
     font-weight: 600;

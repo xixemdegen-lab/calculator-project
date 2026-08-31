@@ -1,11 +1,12 @@
 const display = document.querySelector('.input-el');
 const buttonContainer = document.querySelector('.button-container');
 
-let currentNumber = '';
-let firstNumberSet = '';
+let currentKey = '';
+let firstNumberSet = [];
+let secondNumberSet = [];
 let currentOperator = '';
-let secondNumberSet = '';
 let result = '';
+let isEqualPressed = false;
 
 const operation = {
     add: (num1, num2) => num1 + num2,
@@ -14,7 +15,8 @@ const operation = {
     divide: (num1, num2) => num1 / num2,
 };
 
-const calculateFn = function (firstNum, operator, secondNum) {
+function calculateFn(firstNum, operator, secondNum) {
+    display.value = '';
     switch (operator) {
         case '+':
             result = operation.add(firstNum, secondNum);
@@ -30,23 +32,88 @@ const calculateFn = function (firstNum, operator, secondNum) {
             break;
     }
 
-    return result;
-};
+    display.value = result;
+}
+
+function clearFn() {
+    isEqualPressed = false;
+    currentKey = '';
+    firstNumberSet = [];
+    currentOperator = '';
+    secondNumberSet = [];
+    result = '';
+    display.value = '';
+}
+
+function displayFn(displayInput) {
+    display.value += displayInput;
+}
+
+function deleteFn() {
+    if (secondNumberSet.length > 0) {
+        secondNumberSet.pop();
+    } else if (currentOperator !== '' && secondNumberSet.length < 1 && firstNumberSet.length > 0) {
+        currentOperator = '';
+    } else if (firstNumberSet.length > 0 && secondNumberSet.length < 1 && currentOperator === '') {
+        firstNumberSet.pop();
+        if (isEqualPressed) {
+            result = String(firstNumberSet).split(',').join('');
+        }
+        if (result === '' && currentOperator === '' && firstNumberSet.length < 1) {
+            firstNumberSet = [];
+            clearFn();
+        }
+    }
+    display.value = display.value.slice(0, -1);
+}
 
 buttonContainer.addEventListener('click', (event) => {
     const buttonType = event.target.dataset.type;
     const buttonValue = event.target.dataset.value;
 
+    let input = '';
+
     switch (buttonType) {
         case 'number':
-            currentNumber = buttonValue;
+            currentKey = buttonValue;
+            input += currentKey;
             break;
         case 'operator':
+            currentKey = '';
             currentOperator = buttonValue;
+            input += buttonValue;
             break;
+        case 'equal':
+            currentKey = '';
+            const firstNum = Number(firstNumberSet.join(''));
+            const secondNum = Number(secondNumberSet.join(''));
+            calculateFn(firstNum, currentOperator, secondNum);
+            secondNumberSet = [];
+            isEqualPressed = true;
+            currentOperator = '';
+            break;
+        case 'clear':
+            clearFn();
+            break;
+        case 'delete':
+            deleteFn();
+            return;
     }
 
-    currentOperator === undefined ? (firstNumberSet += currentNumber) : (secondNumberSet += currentNumber);
+    if (isEqualPressed) {
+        firstNumberSet.length = 0;
+        result > 0 ? firstNumberSet.push(result) : clearFn();
+        if (firstNumberSet.length === 1) {
+            firstNumberSet = String(firstNumberSet).split('');
+        }
+        isEqualPressed = false;
+    }
+    if (currentOperator === '' && currentKey !== '') {
+        firstNumberSet.push(currentKey);
+    }
+    if (currentOperator !== '') {
+        currentKey !== '' ? secondNumberSet.push(currentKey) : '';
+    }
 
-    display.value += currentNumber;
+    displayFn(input);
 });
