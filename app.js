@@ -30,7 +30,12 @@ function calculateFn(firstNum, operator, secondNum) {
         case '/':
             result = operation.divide(firstNum, secondNum);
             break;
+        default:
+            result = firstNum;
+            break;
     }
+
+    firstNumberSet.length !== 0 && currentOperator !== '' && secondNumberSet.length === 0 ? (result = firstNum) : '';
 
     display.value = result;
 }
@@ -79,9 +84,25 @@ buttonContainer.addEventListener('click', (event) => {
             input += currentKey;
             break;
         case 'operator':
+            if (currentOperator !== '') {
+                currentKey = '';
+                const firstNum = Number(firstNumberSet.join(''));
+                const secondNum = Number(secondNumberSet.join(''));
+                calculateFn(firstNum, currentOperator, secondNum);
+                firstNumberSet.length = 0;
+                firstNumberSet.push(String(result));
+                secondNumberSet = [];
+            }
+            let lastChar = display.value.at(-1);
+            if (firstNumberSet.length > 0) {
+                currentOperator = buttonValue;
+                input += buttonValue;
+
+                if ('+-/*'.includes(lastChar)) {
+                    display.value = display.value.slice(0, -1);
+                }
+            }
             currentKey = '';
-            currentOperator = buttonValue;
-            input += buttonValue;
             break;
         case 'equal':
             currentKey = '';
@@ -102,12 +123,15 @@ buttonContainer.addEventListener('click', (event) => {
 
     if (isEqualPressed) {
         firstNumberSet.length = 0;
-        result > 0 ? firstNumberSet.push(result) : clearFn();
+        firstNumberSet.push(String(result));
+
         if (firstNumberSet.length === 1) {
             firstNumberSet = String(firstNumberSet).split('');
         }
+
         isEqualPressed = false;
     }
+
     if (currentOperator === '' && currentKey !== '') {
         firstNumberSet.push(currentKey);
     }
