@@ -12,6 +12,10 @@ html {
 }
 body {
     background-color: #0b0e16;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 #calculator-container {
@@ -19,7 +23,7 @@ body {
     width: 350px;
     min-height: 550px;
     border-radius: 20px;
-    margin: 100px auto;
+    margin: 100px auto 40px auto;
     background: #11141e;
     padding: 20px;
 
@@ -266,4 +270,12 @@ button svg {
     font-size: 1.2rem;
     margin-bottom: -15px;
     text-align: right;
+}
+
+.keyboard {
+    font-size: 2rem;
+    font-weight: 600;
+}
+.keys-display {
+    font-size: 1.6rem;
 }
