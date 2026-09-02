@@ -7,6 +7,7 @@ let secondNumberSet = [];
 let currentOperator = '';
 let result = '';
 let isEqualPressed = false;
+let dotIsPresent = false;
 
 const operation = {
     add: (num1, num2) => num1 + num2,
@@ -17,18 +18,23 @@ const operation = {
 
 function calculateFn(firstNum, operator, secondNum) {
     display.value = '';
+    let outCome;
     switch (operator) {
         case '+':
-            result = operation.add(firstNum, secondNum);
+            outCome = operation.add(firstNum, secondNum);
+            Number.isInteger(outCome) ? (result = outCome) : (result = outCome.toFixed(1));
             break;
         case '-':
-            result = operation.subtract(firstNum, secondNum);
+            outCome = operation.subtract(firstNum, secondNum);
+            Number.isInteger(outCome) ? (result = outCome) : (result = outCome.toFixed(1));
             break;
         case '*':
-            result = operation.multiply(firstNum, secondNum);
+            outCome = operation.multiply(firstNum, secondNum);
+            Number.isInteger(outCome) ? (result = outCome) : (result = outCome.toFixed(1));
             break;
         case '/':
-            result = operation.divide(firstNum, secondNum);
+            outCome = operation.divide(firstNum, secondNum);
+            Number.isInteger(outCome) ? (result = outCome) : (result = outCome.toFixed(1));
             break;
         default:
             result = firstNum;
@@ -42,6 +48,7 @@ function calculateFn(firstNum, operator, secondNum) {
 
 function clearFn() {
     isEqualPressed = false;
+    dotIsPresent = false;
     currentKey = '';
     firstNumberSet = [];
     currentOperator = '';
@@ -70,6 +77,9 @@ function deleteFn() {
         }
     }
     display.value = display.value.slice(0, -1);
+    console.log(firstNumberSet);
+    console.log(currentOperator);
+    console.log(secondNumberSet);
 }
 
 buttonContainer.addEventListener('click', (event) => {
@@ -81,9 +91,10 @@ buttonContainer.addEventListener('click', (event) => {
     switch (buttonType) {
         case 'number':
             currentKey = buttonValue;
-            input += currentKey;
+            input = currentKey;
             break;
         case 'operator':
+            dotIsPresent = false;
             if (currentOperator !== '') {
                 currentKey = '';
                 const firstNum = Number(firstNumberSet.join(''));
@@ -96,7 +107,7 @@ buttonContainer.addEventListener('click', (event) => {
             let lastChar = display.value.at(-1);
             if (firstNumberSet.length > 0) {
                 currentOperator = buttonValue;
-                input += buttonValue;
+                input = buttonValue;
 
                 if ('+-/*'.includes(lastChar)) {
                     display.value = display.value.slice(0, -1);
@@ -105,6 +116,7 @@ buttonContainer.addEventListener('click', (event) => {
             currentKey = '';
             break;
         case 'equal':
+            dotIsPresent = false;
             currentKey = '';
             const firstNum = Number(firstNumberSet.join(''));
             const secondNum = Number(secondNumberSet.join(''));
@@ -115,6 +127,16 @@ buttonContainer.addEventListener('click', (event) => {
             break;
         case 'clear':
             clearFn();
+            break;
+        case 'dot':
+            if (dotIsPresent) {
+                currentKey = '';
+                break;
+            }
+            currentKey = buttonValue;
+            input = currentKey;
+            dotIsPresent = true;
+
             break;
         case 'delete':
             deleteFn();
@@ -140,4 +162,8 @@ buttonContainer.addEventListener('click', (event) => {
     }
 
     displayFn(input);
+    console.log(firstNumberSet);
+    console.log(currentOperator);
+    console.log(secondNumberSet);
+    console.log(result);
 });
