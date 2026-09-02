@@ -39,8 +39,33 @@ body {
 .bulb {
     width: 8px;
     height: 8px;
-    background: #55f71525;
+    background: #f5f7f525;
     border-radius: 50%;
+    box-shadow: 0 0 3px #cfcfcf;
+}
+.bulb-equal {
+    width: 8px;
+    height: 8px;
+    background: rgba(85, 247, 21, 0.8);
+    backdrop-filter: blur(30px);
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(85, 247, 21, 0.8);
+}
+.bulb-delete {
+    width: 8px;
+    height: 8px;
+    background: rgba(233, 254, 2, 0.8);
+    backdrop-filter: blur(30px);
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(233, 254, 2, 0.8);
+}
+.bulb-clear {
+    width: 8px;
+    height: 8px;
+    background: rgba(247, 21, 29, 0.8);
+    backdrop-filter: blur(30px);
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(247, 21, 29, 0.8);
 }
 .calculator-display {
     width: 100%;
@@ -49,14 +74,16 @@ body {
     border-radius: 16px;
     box-shadow: inset 0px 0px 10px #21212a;
     display: flex;
+    flex-direction: column;
     justify-content: flex-end;
     align-items: flex-end;
+    gap: 10px;
     padding: 20px;
 }
 .input-el {
     width: 100%;
     font-family: 'Space Mono', monospace;
-    font-size: 4rem;
+    font-size: 3.4rem;
     color: #11141e;
     font-weight: 600;
     background: none;
@@ -69,6 +96,21 @@ body {
     font-family: 'Space Mono', monospace;
 }
 .input-el:focus {
+    outline: none;
+}
+
+.mini-input-el {
+    width: 100%;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.7rem;
+    color: #575756cd;
+    background: none;
+    border: none;
+    text-align: right;
+    cursor: inherit;
+}
+
+.mini-input-el:focus {
     outline: none;
 }
 
@@ -100,6 +142,12 @@ button {
     font-size: 2rem;
     font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 4px 0 #b1f2fa3e;
+    transition: 0.3s;
+}
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 4px 0 #b1f2fa3e;
 }
 button svg {
     pointer-events: none;

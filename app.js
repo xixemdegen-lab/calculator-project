@@ -1,5 +1,7 @@
 const display = document.querySelector('.input-el');
 const buttonContainer = document.querySelector('.button-container');
+const operationDisplay = document.querySelector('.mini-input-el');
+const bulb = document.querySelector('.bulb');
 
 let currentKey = '';
 let firstNumberSet = [];
@@ -47,6 +49,7 @@ function calculateFn(firstNum, operator, secondNum) {
 }
 
 function clearFn() {
+    operationDisplay.value = '';
     isEqualPressed = false;
     dotIsPresent = false;
     currentKey = '';
@@ -62,6 +65,7 @@ function displayFn(displayInput) {
 }
 
 function deleteFn() {
+    operationDisplay.value = '';
     if (secondNumberSet.length > 0) {
         secondNumberSet.pop();
     } else if (currentOperator !== '' && secondNumberSet.length < 1 && firstNumberSet.length > 0) {
@@ -82,6 +86,36 @@ function deleteFn() {
     console.log(secondNumberSet);
 }
 
+function displayOperationFn() {
+    const firstnumber = String(firstNumberSet).split(',').join('');
+    const secondNumber = String(secondNumberSet).split(',').join('');
+
+    operationDisplay.value = `${firstnumber} ${currentOperator} ${secondNumber}`;
+}
+
+function lightBulbFn(activity) {
+    switch (activity) {
+        case 'equal':
+            bulb.classList.add('bulb-equal');
+            setTimeout(() => {
+                bulb.classList.remove('bulb-equal');
+            }, 200);
+            break;
+        case 'delete':
+            bulb.classList.add('bulb-delete');
+            setTimeout(() => {
+                bulb.classList.remove('bulb-delete');
+            }, 200);
+            break;
+        case 'clear':
+            bulb.classList.add('bulb-clear');
+            setTimeout(() => {
+                bulb.classList.remove('bulb-clear');
+            }, 200);
+            return;
+    }
+}
+
 buttonContainer.addEventListener('click', (event) => {
     const buttonType = event.target.dataset.type;
     const buttonValue = event.target.dataset.value;
@@ -90,16 +124,20 @@ buttonContainer.addEventListener('click', (event) => {
 
     switch (buttonType) {
         case 'number':
+            operationDisplay.value = '';
             currentKey = buttonValue;
             input = currentKey;
             break;
         case 'operator':
+            operationDisplay.value = '';
             dotIsPresent = false;
             if (currentOperator !== '') {
                 currentKey = '';
                 const firstNum = Number(firstNumberSet.join(''));
                 const secondNum = Number(secondNumberSet.join(''));
                 calculateFn(firstNum, currentOperator, secondNum);
+                lightBulbFn('equal');
+                displayOperationFn();
                 firstNumberSet.length = 0;
                 firstNumberSet.push(String(result));
                 secondNumberSet = [];
@@ -116,6 +154,12 @@ buttonContainer.addEventListener('click', (event) => {
             currentKey = '';
             break;
         case 'equal':
+            if (firstNumberSet.length === 0) {
+                currentKey = '';
+                break;
+            }
+            lightBulbFn('equal');
+            displayOperationFn();
             dotIsPresent = false;
             currentKey = '';
             const firstNum = Number(firstNumberSet.join(''));
@@ -126,9 +170,15 @@ buttonContainer.addEventListener('click', (event) => {
             currentOperator = '';
             break;
         case 'clear':
+            if (firstNumberSet.length === 0) {
+                currentKey = '';
+                break;
+            }
+            lightBulbFn('clear');
             clearFn();
             break;
         case 'dot':
+            operationDisplay.value = '';
             if (dotIsPresent) {
                 currentKey = '';
                 break;
@@ -139,6 +189,11 @@ buttonContainer.addEventListener('click', (event) => {
 
             break;
         case 'delete':
+            if (firstNumberSet.length === 0) {
+                currentKey = '';
+                break;
+            }
+            lightBulbFn('delete');
             deleteFn();
             return;
     }
